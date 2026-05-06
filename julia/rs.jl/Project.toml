@@ -1,0 +1,19 @@
+name = "RS"
+uuid = "01933e51-4c7d-4354-b809-e991ab46e7ed"
+authors = ["Christina Katsamaki", "Fabrice Rouillier"]
+version = "0.0.7"
+
+[deps]
+AbstractAlgebra = "c3fe647b-3220-5bb0-a1ea-a7954cac585d"
+Groebner = "0b43b601-686d-58a3-8a1c-6623616c7cd4"
+Libdl = "8f399da3-3557-5675-b5ff-fb832c97cbdb"
+MPFI = "e50a78b8-6e2f-482e-b7c3-776aa2235d1a"
+
+[sources]
+MPFI = {url = "https://gitlab.inria.fr/ckatsama/mpfi.jl.git"}
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

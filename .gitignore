@@ -1,0 +1,24 @@
+# Python
+python/.venv/
+__pycache__/
+*.pyc
+
+# Julia
+*.precompile/
+.julia/
+
+# Build artifacts
+_reproduce_all_logs/
+_expansion_*/
+
+# ODEPE-side caches written into CWD when the env loads
+saved_systems/
+artifacts/diagnostics/
+
+# Temp files from reproduce scripts
+/tmp/snapshot-reproduce-*/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

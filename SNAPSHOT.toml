@@ -1,0 +1,80 @@
+# Paper-snapshot manifest. Single source of truth for which versions of
+# which components produced this snapshot's data. Future snapshots edit
+# this file (and refresh the corresponding vendored bytes in julia/),
+# then tag a new release.
+
+[snapshot]
+version = "1.0"
+title = "GPR-Enhanced Parameter Estimation: paper data snapshot"
+paper = "Bassik, Demin, Ovchinnikov 2026 (IEEE submission)"
+created = "2026-05-01"
+note = "First snapshot. Reproduces the paper's ODEPE benchmark data at machine precision against paper-era preserved per-experiment files."
+
+[julia]
+version = "1.11.5"
+
+[python]
+version = "3.10"
+
+[components.ODEParameterEstimation]
+upstream = "https://github.com/orebas/ODEParameterEstimation"
+commit = "7f2b313da24f0a47f8a1c225c7ff3299d8f3bef5"
+date = "2025-09-13"
+note = "Paper-era HEAD just before the post-paper 'enzyme' commit."
+
+[components.GaussianProcesses]
+upstream = "https://github.com/STOR-i/GaussianProcesses.jl"
+commit = "9a538305f93ae334cbb94571d262ae18bc29895f"
+tag = "v0.12.5"
+patch = "patches/GaussianProcesses.jl.patch"
+note = "Vendored bytes are post-patch; original patch preserved under patches/."
+
+[components.mpfi]
+upstream = "https://gitlab.inria.fr/ckatsama/mpfi.jl"
+commit = "93719687ed78374e62789430caf90d883ce82cf1"
+note = "Fetched via GitLab archive endpoint; anonymous git clone is blocked."
+
+[components.rs]
+upstream = "https://gitlab.inria.fr/pace/rs.jl"
+commit = "727d466b879aedf3db8265b78c3f6187c33fc85d"
+patch = "patches/rs.jl.patch"
+note = "Vendored bytes are post-patch."
+
+[components.RationalUnivariateRepresentation]
+upstream = "https://gitlab.inria.fr/newrur/RationalUnivariateRepresentation.jl"
+version = "0.0.8"
+note = "Used at runtime by paper-era ODEPE (top-level using statement; called in optimized_multishot_estimation.jl). Not registered in the Julia General registry. No upstream LICENSE file present; see NOTICES.md."
+
+[benchmark_driver]
+# The Python pipeline + templates + config came from this repo at this commit.
+upstream = "https://github.com/sumiya11/no-matlab-no-worry"
+commit = "0b6d8fbd7"
+date = "2025-10-08"
+note = "ODEPE pipeline pieces. AMIGO2 template was modernized later (see [components.gcc_wrapper] and [external_dependencies.amigo2])."
+
+[components.gcc_wrapper]
+path = "bin/gcc"
+purpose = "GCC 14+ workaround for AMIGO2 MEX compilation"
+upstream = "https://github.com/orebas/ParameterEstimationBenchmarking"
+upstream_commit = "52bf11d7c"
+date_added_upstream = "2026-02-19"
+note = "Paper-era MATLAB ran on older GCC and did not need this; modern Linux machines do. The wrapper passes -Wno-error=incompatible-pointer-types to gcc, downgrading a compile-time error to a warning. The compiled MEX functions are numerically equivalent."
+
+[external_dependencies.matlab]
+minimum_tested = "R2019b"
+paper_run_used = "R2024-class"
+note = "Proprietary, must be installed by the reproducer. Set on PATH so 'matlab' resolves."
+
+[external_dependencies.amigo2]
+version_used_for_paper = "R2025"
+download = "https://nube.iim.csic.es/s/D6MMSQGyFAcJ57k/download/AMIGO2_R2025.zip"
+note = "Per the paper-era stdout files, the October 2025 run used AMIGO2_R2025 (downloaded fresh on the cluster). Not vendored here due to size and license considerations. Reproducer must install AMIGO2_R2025 (or a compatible version) and set AMIGO2_PATH env var to its top-level directory before running ./reproduce_one.sh on amigo2_* cells."
+
+[amigo2_data]
+amigo2_0_10_source = "no-matlab-no-worry/results/october_5_2025/filetree/amigo2_0_10"
+amigo2_0_100_source = "no-matlab-no-worry/results/september_16_2025_search_bound_100/filetree/amigo2"
+amigo2_0_10_completed_in_paper = 492
+amigo2_0_10_failed_in_paper = 58
+amigo2_0_100_completed_in_paper = 470
+amigo2_0_100_failed_in_paper = 80
+note = "AMIGO2 per-cell stdout.txt files were 1-5 MB each (eSS optimization log). They have been distilled to a small result.csv per completed cell using scripts/extract_amigo2_results.py. Paper-era failed cells carry a no_result_in_paper.txt marker instead of a result.csv."

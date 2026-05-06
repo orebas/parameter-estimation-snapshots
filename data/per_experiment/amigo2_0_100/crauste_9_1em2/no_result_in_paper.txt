@@ -1,0 +1,4 @@
+AMIGO2 did not produce a complete result section in the paper run.
+Reason: missing values in crauste_9_1em2: par [], st ['m']
+The full stdout.txt has been removed to save space.
+The corresponding row in the paper's combined_results_filtered.csv may have has_result=False.

@@ -1,0 +1,4 @@
+AMIGO2 did not produce a complete result section in the paper run.
+Reason: missing values in hiv_1_1em8: par ['lm', 'd', 'beta', 'a', 'k', 'uu', 'c', 'q', 'b', 'h'], st ['x', 'yy', 'vv', 'w', 'z']
+The full stdout.txt has been removed to save space.
+The corresponding row in the paper's combined_results_filtered.csv may have has_result=False.

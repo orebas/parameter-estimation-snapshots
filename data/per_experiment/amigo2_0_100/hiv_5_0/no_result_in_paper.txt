@@ -1,0 +1,6 @@
+AMIGO2 did not complete normally in the paper run.
+The full stdout.txt has been removed to save space.
+The corresponding row in the paper's combined_results_filtered.csv has has_result=False.
+Re-running this cell from script.m may or may not
+produce a result, depending on environment specifics
+(MATLAB version, mklJac availability, etc.).

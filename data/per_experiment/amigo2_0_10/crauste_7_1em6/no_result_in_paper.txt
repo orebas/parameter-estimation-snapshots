@@ -1,0 +1,4 @@
+AMIGO2 did not produce a complete result section in the paper run.
+Reason: missing values in crauste_7_1em6: par ['muN', 'muEE', 'muLE', 'muLL', 'muM', 'muP', 'muPE', 'muPL', 'deltaNE', 'deltaEL', 'deltaLM', 'rhoE', 'rhoP'], st ['n', 'e', 's', 'm', 'p']
+The full stdout.txt has been removed to save space.
+The corresponding row in the paper's combined_results_filtered.csv may have has_result=False.
